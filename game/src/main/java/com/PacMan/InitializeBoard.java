@@ -150,6 +150,7 @@ public class InitializeBoard extends JPanel{
                 } else {
                     g.setColor(Color.BLACK);
                     g.fillRect(j*tileSize, i*tileSize, tileSize, tileSize);
+                    coins();//CHECK
                 }
             }
         }
