@@ -4,6 +4,8 @@ import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Graphics;
 
+//Initialized Board & added coins 
+
 public class InitializeBoard extends JPanel{
 
     int row;
