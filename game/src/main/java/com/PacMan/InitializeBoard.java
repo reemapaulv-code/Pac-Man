@@ -161,7 +161,7 @@ public class InitializeBoard extends JPanel{
                 }
                 //draw coins 
                 if (board[i][j] == 0 ) {
-                    g.setColor(Color.YELLOW);
+                    g.setColor(Color.WHITE);
                     g.fillOval(j*tileSize +7, i*tileSize +7, 10, 10);
                 }
             }
