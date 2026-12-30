@@ -13,6 +13,17 @@ public class InitializeBoard extends JPanel{
     int boardWidth; 
     int[][] board;
 
+    /*getter 
+    public int getTileSize(){
+        return tileSize; 
+    }
+
+    //setter 
+    public int setTileSize(int size){
+        this.tileSize = size; 
+    }
+    */
+
     //constructor to initialize 
     public InitializeBoard(){
         row = 20;
@@ -126,31 +137,30 @@ public class InitializeBoard extends JPanel{
         board[17][6] = 1;
         board[17][14] = 1;
         board[17][15] = 1;
-
-        /*ghost placement
-        board[7][8] = 1;
-        board[7][9] = 1;
-        board[7][10] = 1;
-
-        //player placement 
-        board[10][9] = 1;
-        */ 
     }
 
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
 
-        //drawing of the wall
         for (int i = 0; i < row; i++){
             for(int j = 0; j < column; j++){
+                //drawing of the wall
                 if (board[i][j] == 1){
                     g.setColor(Color.BLUE);
                     g.fillRect(j*tileSize, i*tileSize, tileSize, tileSize);
-                } else {
+                }else {
                     g.setColor(Color.BLACK);
                     g.fillRect(j*tileSize, i*tileSize, tileSize, tileSize);
-                    coins();//CHECK
+                }
+                //skip coins on the location of player & ghosts
+                if ( (i == 7 && j == 8) || (i == 7 &&  j == 9) || (i == 7 && j == 10) || (i == 10 && j == 9)){
+                    continue; 
+                }
+                //draw coins 
+                if (board[i][j] == 0 ) {
+                    g.setColor(Color.YELLOW);
+                    g.fillOval(j*tileSize +7, i*tileSize +7, 10, 10);
                 }
             }
         }
