@@ -20,11 +20,14 @@ public class InitializeBoard extends JPanel implements KeyListener, ActionListen
     int boardWidth; 
     int[][] board;
 
-    //tracking which keys are held down 
+    /*tracking which keys are held down 
     boolean upKey; 
     boolean downKey; 
     boolean rightKey;
     boolean leftKey; 
+    */
+
+   String playerCurrentDir = "";
 
     //timer
     Timer gameLoop; 
@@ -43,7 +46,7 @@ public class InitializeBoard extends JPanel implements KeyListener, ActionListen
         setBoard();
         setFocusable(true);
         addKeyListener(this);
-        gameLoop = new Timer(50, this); 
+        gameLoop = new Timer(150, this); //number decides the speed of the player
         gameLoop.start();
     }
 
@@ -188,19 +191,24 @@ public class InitializeBoard extends JPanel implements KeyListener, ActionListen
         int keyCode = e.getKeyCode();
 
         if (keyCode == KeyEvent.VK_UP) { 
-            upKey = true;
+            //upKey = true;
+            playerCurrentDir = "UP";
             player.playerDirection("UP");
         }
         if (keyCode == KeyEvent.VK_DOWN) {
-            downKey = true;
+            //downKey = true;
+            playerCurrentDir = "DOWN";
             player.playerDirection("DOWN");
+
         }
         if (keyCode == KeyEvent.VK_LEFT) {
-            leftKey = true;
+            //leftKey = true;
+            playerCurrentDir = "LEFT";
             player.playerDirection("LEFT");
         }
         if (keyCode == KeyEvent.VK_RIGHT) {
-            rightKey = true;
+            //rightKey = true;
+            playerCurrentDir = "RIGHT";
             player.playerDirection("RIGHT");
         }
         repaint();
@@ -208,19 +216,7 @@ public class InitializeBoard extends JPanel implements KeyListener, ActionListen
 
     @Override 
     public void keyReleased(KeyEvent e){
-        int keyCode = e.getKeyCode();
-        if (keyCode == KeyEvent.VK_UP) {
-            upKey = false;
-        }
-        if (keyCode == KeyEvent.VK_DOWN) {
-            downKey = false;
-        }
-        if (keyCode == KeyEvent.VK_LEFT) {
-            leftKey = false;
-        }
-        if (keyCode == KeyEvent.VK_RIGHT) {
-            rightKey = false;
-        }
+        //Key release has no impact on the player - method not needed
     }
 
     @Override 
@@ -232,22 +228,22 @@ public class InitializeBoard extends JPanel implements KeyListener, ActionListen
     //Method handles actions from keyboard input
     @Override 
     public void actionPerformed(ActionEvent e) {
-        if (upKey == true) {
+        if (playerCurrentDir.equals("UP")) {
             if(board[player.row - 1][player.column] == 0){
                 player.row--;
             }
         }
-        if(downKey == true) {
+        else if (playerCurrentDir.equals("DOWN")) {
             if(board[player.row + 1][player.column] == 0){
                 player.row++;
             }
         }
-        if (rightKey == true){
+        else if (playerCurrentDir.equals("RIGHT")){
             if(board[player.row][player.column + 1] == 0){
                 player.column++;
             } 
         }
-        if (leftKey == true){
+        else if (playerCurrentDir.equals("LEFT")){
             if(board[player.row][player.column - 1] == 0){
                 player.column--;
             }
