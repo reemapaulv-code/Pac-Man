@@ -3,10 +3,15 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import javax.swing.Timer;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 //Initialized Board & added coins 
 
-public class InitializeBoard extends JPanel{
+public class InitializeBoard extends JPanel implements KeyListener, ActionListener{
 
     int row;
     int column;
@@ -15,16 +20,17 @@ public class InitializeBoard extends JPanel{
     int boardWidth; 
     int[][] board;
 
-    /*getter 
-    public int getTileSize(){
-        return tileSize; 
-    }
+    //tracking which keys are held down 
+    boolean upKey; 
+    boolean downKey; 
+    boolean rightKey;
+    boolean leftKey; 
 
-    //setter 
-    public int setTileSize(int size){
-        this.tileSize = size; 
-    }
-    */
+    //timer
+    Timer gameLoop; 
+
+    //player class object
+    Player player = new Player();
 
     //constructor to initialize 
     public InitializeBoard(){
@@ -35,6 +41,10 @@ public class InitializeBoard extends JPanel{
         boardWidth = 655; 
         board = new int[row][column];
         setBoard();
+        setFocusable(true);
+        addKeyListener(this);
+        gameLoop = new Timer(50, this); 
+        gameLoop.start();
     }
 
     //Frame 
@@ -50,6 +60,7 @@ public class InitializeBoard extends JPanel{
         frame.setSize(boardWidth, boardHeight);
         //display frame 
         frame.setVisible(true);
+        this.requestFocus();
 
     }
 
@@ -166,5 +177,82 @@ public class InitializeBoard extends JPanel{
                 }
             }
         }
+        //load player sprite 
+        g.drawImage(player.playerLeft, player.column*tileSize, player.row*tileSize, tileSize, tileSize, null);
+    }
+
+    //add the 3 required methods for keylistener 
+    @Override 
+    public void keyPressed(KeyEvent e){
+        int keyCode = e.getKeyCode();
+
+        if (keyCode == KeyEvent.VK_UP) {
+            //player.row--;
+            repaint();
+            upKey = true;
+        }
+        if (keyCode == KeyEvent.VK_DOWN) {
+            //player.row++;
+            repaint();
+            downKey = true;
+        }
+        if (keyCode == KeyEvent.VK_LEFT) {
+            //player.column--;
+            repaint();
+            leftKey = true;
+        }
+        if (keyCode == KeyEvent.VK_RIGHT) {
+            //player.column++;
+            repaint();
+            rightKey = true;
+        }
+    }
+
+    @Override 
+    public void keyReleased(KeyEvent e){
+        int keyCode = e.getKeyCode();
+        if (keyCode == KeyEvent.VK_UP) {
+            upKey = false;
+        }
+        if (keyCode == KeyEvent.VK_DOWN) {
+            downKey = false;
+        }
+        if (keyCode == KeyEvent.VK_LEFT) {
+            leftKey = false;
+        }
+        if (keyCode == KeyEvent.VK_RIGHT) {
+            rightKey = false;
+        }
+    }
+
+    @Override 
+    public void keyTyped(KeyEvent e){
+        //do nothing - not needed
+    }
+
+    //method for actionlister - code that automatically runs when the user interacts with a GUI (ex. pressing a button)
+    @Override 
+    public void actionPerformed(ActionEvent e) {
+        if (upKey == true) {
+            if(board[player.row - 1][player.column] == 0){
+                player.row--;
+            }
+        }
+        if(downKey == true) {
+            if(board[player.row + 1][player.column] == 0){
+                player.row++;
+            }
+        }
+        if (rightKey == true){
+            if(board[player.row][player.column + 1] == 0){
+                player.column++;
+            } 
+        }
+        if (leftKey == true){
+            if(board[player.row][player.column - 1] == 0){
+                player.column--;
+            }
+        }
+        repaint();
     }
 }
