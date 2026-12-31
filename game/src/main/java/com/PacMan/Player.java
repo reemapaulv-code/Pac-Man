@@ -15,7 +15,7 @@ public class Player{
     BufferedImage playerRight;
     BufferedImage playerUp;
     BufferedImage playerDown;
-
+    BufferedImage currentPlayer;
 
     public Player(){
         row = 10;
@@ -31,9 +31,23 @@ public class Player{
             playerUp = ImageIO.read(getClass().getResourceAsStream("/playerSprites/pacmanUp.png"));
             playerDown = ImageIO.read(getClass().getResourceAsStream("/playerSprites/pacmanDown.png"));
 
+            //set default player 
+            currentPlayer = playerLeft;
+
         } catch (IOException | IllegalArgumentException e) {
             System.err.println("Could not load player sprite!");
             e.printStackTrace();
         }
+    }
+
+    //setting the directions of player sprites 
+    public void playerDirection(String direction){
+        switch(direction){
+            case "UP" -> currentPlayer = playerUp; 
+            case "DOWN" -> currentPlayer = playerDown;
+            case "RIGHT" -> currentPlayer = playerRight; 
+            case "LEFT" -> currentPlayer = playerLeft;
+        }
+
     }
 }

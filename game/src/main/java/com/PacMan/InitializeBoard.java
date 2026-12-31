@@ -178,34 +178,32 @@ public class InitializeBoard extends JPanel implements KeyListener, ActionListen
             }
         }
         //load player sprite 
-        g.drawImage(player.playerLeft, player.column*tileSize, player.row*tileSize, tileSize, tileSize, null);
+        g.drawImage(player.currentPlayer, player.column*tileSize, player.row*tileSize, tileSize, tileSize, null);
     }
 
     //add the 3 required methods for keylistener 
+    //Method handles player sprite change and processes keyboard inputs
     @Override 
     public void keyPressed(KeyEvent e){
         int keyCode = e.getKeyCode();
 
-        if (keyCode == KeyEvent.VK_UP) {
-            //player.row--;
-            repaint();
+        if (keyCode == KeyEvent.VK_UP) { 
             upKey = true;
+            player.playerDirection("UP");
         }
         if (keyCode == KeyEvent.VK_DOWN) {
-            //player.row++;
-            repaint();
             downKey = true;
+            player.playerDirection("DOWN");
         }
         if (keyCode == KeyEvent.VK_LEFT) {
-            //player.column--;
-            repaint();
             leftKey = true;
+            player.playerDirection("LEFT");
         }
         if (keyCode == KeyEvent.VK_RIGHT) {
-            //player.column++;
-            repaint();
             rightKey = true;
+            player.playerDirection("RIGHT");
         }
+        repaint();
     }
 
     @Override 
@@ -231,6 +229,7 @@ public class InitializeBoard extends JPanel implements KeyListener, ActionListen
     }
 
     //method for actionlister - code that automatically runs when the user interacts with a GUI (ex. pressing a button)
+    //Method handles actions from keyboard input
     @Override 
     public void actionPerformed(ActionEvent e) {
         if (upKey == true) {
