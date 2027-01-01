@@ -1,5 +1,6 @@
 package com.PacMan;
 import java.awt.Graphics;
+//to process png
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import javax.imageio.ImageIO;

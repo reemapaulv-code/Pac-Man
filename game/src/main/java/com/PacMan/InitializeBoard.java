@@ -9,8 +9,6 @@ import javax.swing.Timer;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
-//Initialized Board & added coins 
-
 public class InitializeBoard extends JPanel implements KeyListener, ActionListener{
 
     int row;
@@ -20,20 +18,17 @@ public class InitializeBoard extends JPanel implements KeyListener, ActionListen
     int boardWidth; 
     int[][] board;
 
-    /*tracking which keys are held down 
-    boolean upKey; 
-    boolean downKey; 
-    boolean rightKey;
-    boolean leftKey; 
-    */
-
-   String playerCurrentDir = "";
+    //players & ghosts default direction 
+    String playerCurrentDir = "";
 
     //timer
     Timer gameLoop; 
 
     //player class object
     Player player = new Player();
+
+    //ghost class object 
+    Ghosts ghost = new Ghosts();
 
     //constructor to initialize 
     public InitializeBoard(){
@@ -180,8 +175,14 @@ public class InitializeBoard extends JPanel implements KeyListener, ActionListen
                 }
             }
         }
-        //load player sprite 
+        //load player (png) sprite 
         g.drawImage(player.currentPlayer, player.column*tileSize, player.row*tileSize, tileSize, tileSize, null);
+        //load ghost pinky (gif) sprite 
+        g.drawImage(ghost.pinkyLeft, ghost.pinkyColumn*tileSize, ghost.pinkyRow*tileSize, tileSize, tileSize, this);
+        //load ghost blinky (gif) sprite 
+        g.drawImage(ghost.blinkyUp, ghost.blinkyColumn*tileSize, ghost.blinkyRow*tileSize, tileSize, tileSize, this);
+        //load ghost inky (gif) sprite 
+        g.drawImage(ghost.inkyLeft, ghost.inkyColumn*tileSize, ghost.inkyRow*tileSize, tileSize, tileSize, this);
     }
 
     //add the 3 required methods for keylistener 
